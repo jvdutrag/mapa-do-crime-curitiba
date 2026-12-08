@@ -1,5 +1,7 @@
 # Mapa do Crime · Curitiba/PR
 
+**Acesse o mapa: [mapadocrimecuritiba.com](https://mapadocrimecuritiba.com)**
+
 Mapa das ocorrências criminais de Curitiba, com duas fontes:
 
 - **Guarda Municipal de Curitiba**: conjunto [SiGesGuarda](https://dadosabertos.curitiba.pr.gov.br/conjuntodado/detalhe/?chave=b16ead9d-835e-41e8-a4d7-dcc4f2b4b627), nos dados abertos da Prefeitura Municipal de Curitiba (CSV publicado em 01/12/2026). Cada registro fica no trecho da rua que passa pelo bairro informado no chamado. A base não traz coordenada nem número do imóvel.
