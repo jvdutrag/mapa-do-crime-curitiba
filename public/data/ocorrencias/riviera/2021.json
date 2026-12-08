@@ -1,0 +1,23 @@
+{"versao":3,"bairro":"riviera","ano":2021,"campos":["id","dataHora","categoria","natureza","subcategoria","logradouro","bairro","flagrante","equipamento","origem"],"categorias":["roubo","furto","golpes","dano","homicidio","agressao","ameaca","violencia_domestica","crimes_sexuais","vulneraveis","discriminacao","armas","drogas","sossego","desentendimento","ambiental","outros"],"naturezas":["AMEACA","ESTELIONATO","ESTUPRO DE VULNERAVEL","FURTO QUALIFICADO","FURTO SIMPLES","PERTURBACAO DO TRABALHO OU SOSSEGO ALHEIO","ROUBO"],"subcategorias":["tentada"],"logradouros":[],"bairros":["Riviera"],"equipamentos":[],"origens":["CAPE"],
+"trechos":{
+"@riviera":[
+["cape-2021134763-595ba4","2021-02-04T20:00:00",0,6,-1,-1,0,0,-1,0],
+["cape-2021148769-50c66c","2021-02-08T11:00:00",2,1,-1,-1,0,0,-1,0],
+["cape-2021185458-7c0369","2021-02-10T12:00:00",1,4,-1,-1,0,0,-1,0],
+["cape-2021164429-0c6dd6","2021-02-12T12:00:00",6,0,-1,-1,0,0,-1,0],
+["cape-2021245312-7c0369","2021-03-06T02:00:00",1,4,-1,-1,0,0,-1,0],
+["cape-2021567244-7c0369","2021-03-06T20:00:00",1,4,-1,-1,0,0,-1,0],
+["cape-2021253144-9bfd78","2021-03-08T08:00:00",1,3,0,-1,0,0,-1,0],
+["cape-2021305734-50c66c","2021-03-23T15:00:00",2,1,-1,-1,0,0,-1,0],
+["cape-2021405647-50c66c","2021-04-16T14:00:00",2,1,-1,-1,0,0,-1,0],
+["cape-2021470176-7c0369","2021-05-05T03:00:00",1,4,-1,-1,0,0,-1,0],
+["cape-2021517875-50c66c","2021-05-18T15:00:00",2,1,-1,-1,0,0,-1,0],
+["cape-2021580416-adc703","2021-06-07T10:00:00",1,3,-1,-1,0,0,-1,0],
+["cape-2021716875-595ba4","2021-07-15T13:00:00",0,6,-1,-1,0,0,-1,0],
+["cape-2021979721-7c0369","2021-09-24T00:00:00",1,4,-1,-1,0,0,-1,0],
+["cape-2021978423-0c6dd6","2021-09-24T14:00:00",6,0,-1,-1,0,0,-1,0],
+["cape-20211153094-0c5196","2021-11-10T09:00:00",13,5,-1,-1,0,0,-1,0],
+["cape-20211313085-0c2ed7","2021-12-20T16:00:00",8,2,-1,-1,0,0,-1,0],
+["cape-202230564-7c0369","2021-12-30T06:00:00",1,4,-1,-1,0,0,-1,0]
+]
+}}

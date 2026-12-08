@@ -1,0 +1,10 @@
+{"versao":3,"bairro":"riviera","ano":2024,"campos":["id","dataHora","categoria","natureza","subcategoria","logradouro","bairro","flagrante","equipamento","origem"],"categorias":["roubo","furto","golpes","dano","homicidio","agressao","ameaca","violencia_domestica","crimes_sexuais","vulneraveis","discriminacao","armas","drogas","sossego","desentendimento","ambiental","outros"],"naturezas":["AMEACA","ESTELIONATO","FURTO SIMPLES","LESAO CORPORAL - VIOLENCIA DOMESTICA E FAMILIAR","ROUBO AGRAVADO"],"subcategorias":[],"logradouros":[],"bairros":["Riviera"],"equipamentos":[],"origens":["CAPE"],
+"trechos":{
+"@riviera":[
+["cape-202438098-bd8f0d","2024-01-10T10:00:00",0,4,-1,-1,0,0,-1,0],
+["cape-2024195304-7c0369","2024-02-02T12:00:00",1,2,-1,-1,0,0,-1,0],
+["cape-2024289798-5fa873","2024-03-05T20:00:00",7,3,-1,-1,0,0,-1,0],
+["cape-2024420076-50c66c","2024-03-08T10:00:00",2,1,-1,-1,0,0,-1,0],
+["cape-20241015708-0c6dd6","2024-08-15T17:00:00",6,0,-1,-1,0,0,-1,0]
+]
+}}

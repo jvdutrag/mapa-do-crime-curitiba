@@ -1,0 +1,23 @@
+{"versao":3,"bairro":"riviera","ano":2025,"campos":["id","dataHora","categoria","natureza","subcategoria","logradouro","bairro","flagrante","equipamento","origem"],"categorias":["roubo","furto","golpes","dano","homicidio","agressao","ameaca","violencia_domestica","crimes_sexuais","vulneraveis","discriminacao","armas","drogas","sossego","desentendimento","ambiental","outros"],"naturezas":["ADQUIRIR, VENDER, FORNECER E OU PRODUZIR DROGAS","AMEACA","CONDUZIR VEÍCULO AUTOMOTOR COM CAPACIDADE PSICOMOTORA ALTERADA EM RAZAO DA INFLUÊNCIA DE ÁLCOOL OU DE OUTRA SUBSTÂNCIA PSICOATIVA QUE DETERMINE DEPENDÊNCIA","ESTELIONATO","FURTO QUALIFICADO","FURTO SIMPLES","PERTURBACAO DO TRABALHO OU SOSSEGO ALHEIO","RESISTENCIA","ROUBO"],"subcategorias":[],"logradouros":[],"bairros":["Riviera"],"equipamentos":[],"origens":["CAPE"],
+"trechos":{
+"@riviera":[
+["cape-202563911-adc703","2025-01-10T12:00:00",1,4,-1,-1,0,0,-1,0],
+["cape-2025100726-7c0369","2025-01-17T21:00:00",1,5,-1,-1,0,0,-1,0],
+["cape-2025280383-03a9ad","2025-03-03T15:00:00",16,2,-1,-1,0,0,-1,0],
+["cape-2025282013-3844c4","2025-03-04T08:00:00",16,7,-1,-1,0,0,-1,0],
+["cape-2025288702-7c0369","2025-03-05T10:00:00",1,5,-1,-1,0,0,-1,0],
+["cape-2025454544-7c0369","2025-04-09T15:00:00",1,5,-1,-1,0,0,-1,0],
+["cape-2025949599-7c0369","2025-07-26T12:00:00",1,5,-1,-1,0,0,-1,0],
+["cape-20251010579-7c0369","2025-08-11T00:00:00",1,5,-1,-1,0,0,-1,0],
+["cape-20251023596-50c66c","2025-08-14T09:00:00",2,3,-1,-1,0,0,-1,0],
+["cape-20251049021-50c66c","2025-08-19T15:00:00",2,3,-1,-1,0,0,-1,0],
+["cape-20251140432-0c6dd6","2025-09-08T13:00:00",6,1,-1,-1,0,0,-1,0],
+["cape-20251258233-7c0369","2025-09-25T14:00:00",1,5,-1,-1,0,0,-1,0],
+["cape-20251227285-0c5196","2025-09-26T15:00:00",13,6,-1,-1,0,0,-1,0],
+["cape-20251232307-595ba4","2025-09-27T22:00:00",0,8,-1,-1,0,0,-1,0],
+["cape-20251380555-50c66c","2025-10-29T21:00:00",2,3,-1,-1,0,0,-1,0],
+["cape-20251485782-7c0369","2025-11-11T14:00:00",1,5,-1,-1,0,0,-1,0],
+["cape-20251483332-64975c","2025-11-21T05:00:00",12,0,-1,-1,0,0,-1,0],
+["cape-20251610669-50c66c","2025-12-17T10:00:00",2,3,-1,-1,0,0,-1,0]
+]
+}}

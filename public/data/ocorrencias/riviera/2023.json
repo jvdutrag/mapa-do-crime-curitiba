@@ -1,0 +1,27 @@
+{"versao":3,"bairro":"riviera","ano":2023,"campos":["id","dataHora","categoria","natureza","subcategoria","logradouro","bairro","flagrante","equipamento","origem"],"categorias":["roubo","furto","golpes","dano","homicidio","agressao","ameaca","violencia_domestica","crimes_sexuais","vulneraveis","discriminacao","armas","drogas","sossego","desentendimento","ambiental","outros"],"naturezas":["AMEACA","DROGAS PARA O CONSUMO PESSOAL","ESTELIONATO","Escrito ou objeto obsceno (panfletos pornográficos)","FURTO SIMPLES","ROUBO AGRAVADO","ZELADORIA URBANA"],"subcategorias":["Furto Fiação Elétrica"],"logradouros":["Rua Benedito Carollo","Rua Felício Laskoski"],"bairros":["Riviera"],"equipamentos":[],"origens":["153","ATENDIMENTO E ACOMPANHAMENTO DA PATRULHA MARIA DA PENHA","CAPE"],
+"trechos":{
+"@riviera":[
+["cape-2023117558-bd8f0d","2023-01-30T17:00:00",0,5,-1,-1,0,0,-1,2],
+["cape-2023188387-50c66c","2023-02-16T14:00:00",2,2,-1,-1,0,0,-1,2],
+["cape-2023271104-50c66c","2023-02-18T12:00:00",2,2,-1,-1,0,0,-1,2],
+["cape-2023328827-50c66c","2023-03-08T11:00:00",2,2,-1,-1,0,0,-1,2],
+["cape-2023509161-0c6dd6","2023-04-01T10:00:00",6,0,-1,-1,0,0,-1,2],
+["cape-2023430490-50c66c","2023-04-06T01:00:00",2,2,-1,-1,0,0,-1,2],
+["cape-2023416013-7c0369","2023-04-13T18:00:00",1,4,-1,-1,0,0,-1,2],
+["cape-2023549384-7c0369","2023-05-16T04:00:00",1,4,-1,-1,0,0,-1,2],
+["cape-2023752771-691cc2","2023-07-06T12:00:00",12,1,-1,-1,0,0,-1,2],
+["cape-2023781129-50c66c","2023-07-13T12:00:00",2,2,-1,-1,0,0,-1,2],
+["cape-2023924347-50c66c","2023-07-19T11:00:00",2,2,-1,-1,0,0,-1,2],
+["cape-2023839075-7c0369","2023-07-22T21:00:00",1,4,-1,-1,0,0,-1,2],
+["cape-2023979275-bd8f0d","2023-08-31T01:00:00",0,5,-1,-1,0,0,-1,2],
+["cape-2023986157-bd8f0d","2023-08-31T01:00:00",0,5,-1,-1,0,0,-1,2],
+["cape-20231081166-0c6dd6","2023-09-23T01:00:00",6,0,-1,-1,0,0,-1,2],
+["cape-20231080821-50c66c","2023-09-23T12:00:00",2,2,-1,-1,0,0,-1,2]
+],
+"N988@riviera":[
+["38854/2023","2023-10-18T00:32:00",1,6,0,1,0,0,-1,0]
+],
+"N992@riviera":[
+["25556/2023","2023-07-04T17:06:00",8,3,-1,0,0,0,-1,1]
+]
+}}
