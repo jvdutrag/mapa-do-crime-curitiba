@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Design tokens — Mapa do Crime
+   Tema via [data-theme] no <html>, definido antes do paint (index.html).
+   ========================================================================== */
+
+:root {
+  /* Tipografia */
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  --text-2xs: 0.6875rem; /* 11 */
+  --text-xs: 0.75rem;    /* 12 */
+  --text-sm: 0.8125rem;  /* 13 */
+  --text-md: 0.875rem;   /* 14 */
+  --text-lg: 1rem;       /* 16 */
+  --text-xl: 1.625rem;   /* 26 */
+  --text-2xl: 2.125rem;  /* 34 */
+
+  /* Espaçamento (escala de 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* Raio */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --gutter: 16px;
+  --panel-w: 320px;
+  --details-w: 340px;
+  --control: 36px;
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-med: 220ms;
+
+  /* Marca */
+  --accent: #e5484d;
+}
+
+/* ---------- Claro ---------- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f3ef;
+  --surface: rgb(253 252 249 / 0.88);
+  --surface-solid: #fdfcf9;
+  --surface-sunken: rgb(20 22 26 / 0.04);
+  --surface-hover: rgb(20 22 26 / 0.05);
+  --border: rgb(20 22 26 / 0.09);
+  --border-strong: rgb(20 22 26 / 0.16);
+  --text: #15171b;
+  --text-muted: #5b5f66;
+  --text-faint: #8b8f96;
+  --focus: #2f6fed;
+  --shadow-panel:
+    0 0 0 1px rgb(20 22 26 / 0.04),
+    0 1px 2px rgb(20 22 26 / 0.06),
+    0 12px 32px -12px rgb(20 22 26 / 0.22);
+  --shadow-control: 0 1px 2px rgb(20 22 26 / 0.08), 0 4px 12px -4px rgb(20 22 26 / 0.14);
+}
+
+/* ---------- Escuro ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e0f12;
+  --surface: rgb(22 24 28 / 0.84);
+  --surface-solid: #16181c;
+  --surface-sunken: rgb(255 255 255 / 0.04);
+  --surface-hover: rgb(255 255 255 / 0.06);
+  --border: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.15);
+  --text: #ecedef;
+  --text-muted: #a3a7ae;
+  --text-faint: #6f737b;
+  --focus: #6b9bff;
+  --shadow-panel:
+    0 0 0 1px rgb(0 0 0 / 0.4),
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 16px 40px -12px rgb(0 0 0 / 0.7);
+  --shadow-control: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px -6px rgb(0 0 0 / 0.6);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 10px;
+    --control: 40px; /* alvo de toque maior */
+  }
+}

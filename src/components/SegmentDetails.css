@@ -1,0 +1,174 @@
+.segment-details {
+  --type-color: var(--accent);
+  inline-size: var(--details-w);
+  max-block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  animation: panel-in var(--dur-med) var(--ease-out);
+}
+/* Fio de cor da categoria principal do trecho no topo */
+.segment-details::before {
+  content: '';
+  block-size: 3px;
+  background: var(--type-color);
+  flex: none;
+}
+
+.segment-details__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-2) 0 var(--space-5);
+}
+
+.segment-details__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-5) var(--space-5);
+  animation: fade-in var(--dur-med) var(--ease-out);
+}
+/* Com a lista de ocorrências, o resumo fica fixo e só a lista rola. */
+.segment-details__body:has(.occ-scroll) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+@keyframes fade-in { from { opacity: 0; } }
+
+.segment-details__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-xl);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.segment-details__address {
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ---------- Números do trecho ---------- */
+.seg-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+}
+.seg-stats > div { display: flex; flex-direction: column; gap: 2px; }
+.seg-stats__value {
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.seg-stats__label { font-size: var(--text-xs); color: var(--text-muted); }
+
+/* ---------- Categorias ---------- */
+.seg-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-3);
+}
+.type-chip {
+  --type-color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 8px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 550;
+  color: var(--text);
+  background: color-mix(in srgb, var(--type-color) 14%, transparent);
+}
+.type-chip__dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--type-color);
+}
+
+/* ---------- Lista ---------- */
+.seg-list-title {
+  margin-top: var(--space-5);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+.seg-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.seg-note--error { color: var(--accent); }
+
+.occ-scroll {
+  flex: 1 1 auto;
+  min-block-size: 140px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.segment-details__body:has(.occ-scroll) .more-btn {
+  flex: none;
+  margin-bottom: var(--space-4);
+}
+.occ-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.occ {
+  --type-color: var(--accent);
+  display: grid;
+  grid-template-columns: 8px 1fr;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+.occ:last-child {
+  border-bottom: none;
+}
+.occ__dot {
+  inline-size: 8px;
+  block-size: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--type-color);
+}
+.occ__body { min-width: 0; }
+.occ__title { font-size: var(--text-md); font-weight: 500; line-height: 1.35; }
+.occ__meta { margin-top: 2px; font-size: var(--text-xs); color: var(--text-muted); }
+
+.more-btn {
+  inline-size: 100%;
+  margin-top: var(--space-3);
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.more-btn:hover { background: var(--surface-hover); color: var(--text); }
+
+@media (max-width: 720px) {
+  .segment-details {
+    inline-size: 100%;
+    animation-name: sheet-in;
+  }
+}

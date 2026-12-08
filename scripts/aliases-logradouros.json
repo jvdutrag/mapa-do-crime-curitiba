@@ -1,0 +1,322 @@
+{
+  "$comentario": [
+    "Apelidos de logradouros que não casam pelo nome com o IPPUC: nomes populares de vias e locais que não são ruas.",
+    "Chave: o LOGRADOURO_NOME como vem na base (maiúsculas, acentos e abreviações são ignorados; o que está entre parênteses conta).",
+    "Valor: lista de vias do IPPUC, por CODVIA (ex.: \"C888A\") ou pelo nome oficial (ex.: \"Av. Marechal Floriano Peixoto\").",
+    "Se houver mais de uma, vale a que passa pelo bairro da ocorrência (ou por um bairro vizinho).",
+    "Os CODVIAs estão no shapefile data/ippuc/eixo/EIXO_RUA (campo CODVIA).",
+    "Revisto com o usuário em 08/12/2026. Locais com 10 ou mais registros foram confirmados por ele. Abaixo disso, ele autorizou a decisão automática; o relatório lista esses casamentos em casamentosParaRevisar.",
+    "Na base de 244.696 ocorrências, 242.888 (99,26%) ficaram com trecho. Sem trecho: 1.808, dos quais 1.245 sem logradouro na fonte."
+  ],
+  "Linha Verde": ["C888A"],
+  "Rua da Cidadania do Carmo": ["S026"],
+  "Praça Carlos Gomes": ["C006"],
+  "Galeria Tijucas": ["C012J"],
+  "Praça do Redentor": ["N027B"],
+  "Rua da Cidadania Fazendinha": ["W601"],
+  "Praça Garibaldi": ["C018N"],
+  "Ciclovia Parque Bacacheri": ["E114"],
+  "Canaleta Exclusiva BRT@Bacacheri": ["C102"],
+  "Canaleta Exclusiva BRT@Parolin": ["S026"],
+  "Canaleta Exclusiva BRT@Bairro Alto": ["C888A"],
+  "Canaleta Exclusiva BRT@Tarumã": ["C888A"],
+  "Canaleta Exclusiva BRT@Guabirotuba": ["C888A"],
+  "Canaleta Exclusiva BRT@Hauer": ["S026"],
+  "Canaleta Exclusiva BRT@Prado Velho": ["C888A"],
+  "Canaleta Exclusiva BRT@Portão": ["C300"],
+  "Canaleta Exclusiva BRT@Fanny": ["S227"],
+  "Marginal da Linha Verde": ["C888A"],
+  "Marginal Linha Verde": ["C888A"],
+  "Rodovia do Café Governador Ney Braga": ["C666"],
+  "Rodovia do Café Governador Ney Braga@Jardim das Américas": ["C777"],
+  "Rodovia do Café Governador Ney Braga@Cajuru": ["C777"],
+  "Rodovia do Café Governador Ney Braga@Uberaba": ["C777"],
+  "Rua da Música@Abranches": ["N333"],
+  "Rua Trieste@Campo Comprido": { "trechoConfirmado": "N723C@sao-braz" },
+  "Rua Trieste@Cidade Industrial": { "trechoConfirmado": "N723C@sao-braz" },
+  "Ciclovia Parque São Lourenço - Passeio Público@Centro": ["N004"],
+  "Rua da Cidadania Santa Felicidade@Santa Felicidade": ["N633"],
+  "Rua Doutor Alcides Vieira Arcoverde@Guabirotuba": ["S710"],
+  "Rua Doutor Alcides Vieira Arcoverde@Jardim das Américas": ["S710"],
+  "Residencial Monte Verde@Cajuru": ["S956"],
+  "Avenida do Comércio@Caximba": {
+    "tracadoAproximado": [
+      [-49.35462735871233, -25.61639670174367],
+      [-49.35709508999594, -25.622044416611175]
+    ]
+  },
+  "Calçada Residencial Fazendinha@Fazendinha": ["W601"],
+  "Spazio Chardonnay@Pinheirinho": {
+    "trechoConfirmado": "manual-avenida-governador-jose-richa-pinheirinho@pinheirinho"
+  },
+  "Rua Alberto Scuissiato@Guaíra": ["S209"],
+  "Ferroviária@Jardim Botânico": ["C200"],
+  "Galeria A Travessa David Olympio Carneiro@Centro": ["C024"],
+  "Rua Doutor Fábio Rogério Berto Arns@Uberaba": ["S879S"],
+  "Rua Leônidas Mocellin@Portão": ["S129A"],
+  "Rua Leônidas Mocellin@Água Verde": ["S129A"],
+  "Ciclovia Batel Parque Barigui@Campina do Siqueira": ["W800"],
+  "Ciclovia Batel Parque Barigui@Seminário": ["W800"],
+  "Rua Pedro Weiler@Xaxim": ["S561"],
+  "Rua Jornalista Geraldo Russe@Pilarzinho": ["N466"],
+  "Acesso Condomínio Hannover@Cristo Rei": ["E035O"],
+  "Rua Engenheiro Carlos Westermann@Cristo Rei": {
+    "trechoConfirmado": "E316C@jardim-social"
+  },
+  "Rua Vítor Assis Brasil@Mercês": { "trechoConfirmado": "N363@barreirinha" },
+  "Condomínio Cittá Del Vêneto@Santa Felicidade": ["N646I"],
+  "PERIGO@Jardim Botânico": ["S015O"],
+  "R. Vilmar Goulart Pereira@Boa Vista": {
+    "somenteBairro": "Erro de lançamento confirmado, rua correta desconhecida."
+  },
+  "Rua Nova Aurorinha@Sítio Cercado": {
+    "tracadoAproximado": [
+      [-49.2782870601016, -25.538185102329273],
+      [-49.27558275651212, -25.54258193419535]
+    ]
+  },
+  "Terminal Tatuquara@Tatuquara": ["W320"],
+  "Ciclovia do Água Verde@Portão": ["S203"],
+  "Ciclovia do Água Verde@Guaíra": ["S121"],
+  "Ciclovia do Água Verde@Água Verde": { "viasJuntas": ["S114", "S203"] },
+  "R. Guanabara@Tatuquara": {
+    "tracadoAproximado": [
+      [-49.34066339, -25.55497008],
+      [-49.34077778, -25.55480556],
+      [-49.34142647, -25.55308602]
+    ]
+  },
+  "Avenida Governador José Richa@Capão Raso": {
+    "tracadoAproximado": [
+      [-49.27767022, -25.49788513],
+      [-49.28510426, -25.50719024]
+    ]
+  },
+  "Avenida Governador José Richa@Pinheirinho": {
+    "tracadoAproximado": [
+      [-49.28510426, -25.50719024],
+      [-49.28663889, -25.50911111],
+      [-49.29456572, -25.52096029]
+    ]
+  },
+  "Trilha do Bosque do Papa@Centro Cívico": ["N047C"],
+  "Rua Domingos Dallabona@São Braz": ["N761"],
+  "Marginal da Estrada da Ribeira@Atuba": {
+    "tracadoAproximado": [
+      [-49.20496002673997, -25.38801793283662],
+      [-49.20252182185479, -25.385262404137567]
+    ]
+  },
+  "Rua Dom Geraldo@Sítio Cercado": ["S476H"],
+  "Marginal da BR-116@Tatuquara": {
+    "tracadoAproximado": [
+      [-49.308739464703, -25.563380156634995],
+      [-49.31039875, -25.57039469]
+    ]
+  },
+  "Travessa 270@Sítio Cercado": {
+    "tracadoAproximado": [
+      [-49.2616513382822, -25.531668277543123],
+      [-49.26238433986009, -25.531932454666737]
+    ]
+  },
+  "Rua da Cidadania Pinheirinho@Capão Raso": {
+    "trechoConfirmado": "C302@pinheirinho"
+  },
+  "Rua 1º de Setembro@Caximba": {
+    "tracadoAproximado": [
+      [-49.35868417024051, -25.618953029823444],
+      [-49.348668715537876, -25.62272485274867]
+    ]
+  },
+  "Rua Oscar Borges de Macedo Filho@Campo Comprido": ["W855F"],
+  "Rua José Dal Negro@Xaxim": ["S573"],
+  "Rua Professor Aroldo Cristino da Silva@Campo Pequeno": {
+    "trechoConfirmado": "E198N@atuba"
+  },
+  "Residencial Tanguá@Taboão": ["N346"],
+  "Estação Tubo Praça Tiradentes (304)@Centro": ["C999"],
+  "Rua Interna Volvo do Brasil@Cidade Industrial": ["C555E"],
+  "Galeria Guimarães & Cia@Centro": ["C012"],
+  "Residencial Ipê@Ganchinho": ["S369"],
+  "Conjunto Residencial Greenville@Capão Raso": ["W100G"],
+  "Vereador Leonildo Zanona@Tatuquara": ["S313D"],
+  "Trilha de João e Maria@Vista Alegre": ["N415A"],
+  "Praça da Ucrânia@Bigorrilho": ["C400"],
+  "Estação Tubo Praça Tiradentes (607)@Centro": ["C999"],
+  "Estação Tubo Tiradentes@Centro": ["C999"],
+  "Rua Helena de Oliveria Cunha@Bacacheri": ["E102B"],
+  "Rua Roberto Teserole Padilha@Sítio Cercado": ["S452L"],
+  "Estrada de Ferro Paraná;Linha Curitiba - Ponta Grossa@Rebouças": ["S005A"],
+  "Travessa do Córrego@Cajuru": ["S932"],
+  "Monte Bianco Condomínio@São Braz": ["N728"],
+  "Rua Alfredo Pires Funatti@Xaxim": ["S531"],
+  "Rua Maria S Forza@Pilarzinho": ["N447B"],
+  "Rua José Otávio Meira dos Santos@Sítio Cercado": ["S476N"],
+  "Rua Cidade de Santa Maria@Sítio Cercado": ["S465B"],
+  "Travessa Brasílio de Lara@Tarumã": {
+    "trechoConfirmado": "E335H@bairro-alto"
+  },
+  "Terminal Pinheirinho@Capão Raso": { "trechoConfirmado": "C302@pinheirinho" },
+  "Rodoanel Contorno Leste@Sítio Cercado": ["C111"],
+  "Avenida 21 de Setembro@Caximba": {
+    "tracadoAproximado": [
+      [-49.35735465797945, -25.615683455678223],
+      [-49.357440106510886, -25.61621275553431],
+      [-49.35755156109744, -25.61673200310557],
+      [-49.35764072476668, -25.616929651588208],
+      [-49.357796761187856, -25.61719094908042],
+      [-49.35801595520809, -25.617418746427944],
+      [-49.35820914315812, -25.617623093679015],
+      [-49.358417191719695, -25.617867639929955],
+      [-49.35854350691779, -25.61809208604857],
+      [-49.35862653061344, -25.618260654182492],
+      [-49.35869451738056, -25.618644605921254],
+      [-49.35873387814047, -25.61892530935288]
+    ]
+  },
+  "Parque linear Ribeirão dos Padilhas@Sítio Cercado": ["S452K"],
+  "Galeria Andrade@Centro": ["C021K"],
+  "Condomínio Villagio di Napoli@Santa Felicidade": ["N755"],
+  "Villa Ferrara@Santa Felicidade": ["N728A"],
+  "Condomínio Residencial Floresta de Santa Cândida@Santa Cândida": ["N188I"],
+  "Rua Interna Volvo do Brasil@Novo Mundo": {
+    "trechoConfirmado": "C555E@cidade-industrial-de-curitiba"
+  },
+  "Rodoanel Contorno Leste": ["C111"],
+  "Rod. Régis Bittencourt@Xaxim": ["C888A"],
+  "Rua Jorge dall'Igna@Santo Inácio": {
+    "tracadoAproximado": [
+      [-49.3175218, -25.4261074],
+      [-49.3175426, -25.4271495]
+    ]
+  },
+  "Rua Roberto Flávio Taddei@Atuba": {
+    "tracadoAproximado": [
+      [-49.2112259, -25.3753748],
+      [-49.2114978, -25.3757897],
+      [-49.211803, -25.3762432]
+    ]
+  },
+  "Rua Pedro Romildo dall'Stella@Pilarzinho": ["N453N"],
+  "Rua Manoel Celestino Boa Ventura@São Braz": ["N736"],
+  "Rua Georgino Poli Ribeiro@Xaxim": ["S553"],
+  "Marginal Estrada da Ribeira@Atuba": {
+    "trechoConfirmado": "manual-marginal-da-estrada-da-ribeira-atuba@atuba"
+  },
+  "Boulevard Tanguá@Taboão": ["N346"],
+  "Acesso Condor@Capão Raso": ["C302"],
+  "Rua Gui Roku Gastão Ayabe@Uberaba": ["S730G"],
+  "Rua Sociólogo Gilberto Freyre@Santa Felicidade": ["N553B"],
+  "Rua Adam Kazimierz Masilak@Uberaba": ["S898"],
+  "Rodovia dos Minérios@Lamenha Grande": { "trechoConfirmado": "C222@taboao" },
+  "Rodovia dos Minérios@Bonfim": { "trechoConfirmado": "C222@taboao" },
+  "Residencial Parque dos Cedros II@Santa Cândida": ["N102G"],
+  "Rua Manuel Luiz de Abreu@Portão": ["W111A"],
+  "Rua Maria Alpalice Zaramella Grande@Santa Felicidade": ["N646I"],
+  "Rua João Eloy de Souza@Xaxim": { "trechoConfirmado": "S457@sitio-cercado" },
+  "Travessa Águia@Cidade Industrial": ["W651"],
+  "Terminal Boqueirão@Boqueirão": ["S026"],
+  "Rodovia Gumercindo Boza@Butiatuvinha": ["N748"],
+  "Rua Isolde Torquato Tílio@Capão Raso": ["W136G"],
+  "Condomínio Leduc@Vista Alegre": ["N409D"],
+  "Rua Músico Antero Gonçalves da Silva@Sítio Cercado": ["S476S"],
+  "Galeria Suíssa@Centro": ["C010"],
+  "Maria de França Belém@São Miguel": ["W666H"],
+  "Rio Norte Belém@São Lourenço": ["N206"],
+  "Rua Rio Norte Belém@São Lourenço": ["N206"],
+  "Rua Servidor Antônio Kaminski@Novo Mundo": ["W108F"],
+  "Rua Astrônomo Omar Khayyam@Sítio Cercado": ["S470H"],
+  "Resedencial Parque Iguaçu 1º, Resedencial Parque Iguaçu Primeiro@Ganchinho": [
+    "S494"
+  ],
+  "Resedencial Parque Iguaçu 2, Resedencial Parque Iguaçu Segundo@Ganchinho": [
+    "S494"
+  ],
+  "Embarque Ferroviário@Jardim Botânico": ["C200"],
+  "Embarque@Jardim Botânico": ["C200"],
+  "Rua Teodoro Nard@Umbará": ["S359G"],
+  "Rua João Budel@Jardim Cecília": { "trechoConfirmado": "N748@butiatuvinha" },
+  "Rua Júlia Huga Maria Rebello@Umbará": ["S361N"],
+  "Condomínio Santa Efigênia III@Barreirinha": ["N229"],
+  "Linha Verde (via local)": ["C888A"],
+  "Rua Mário Dybas@Bariguí": {
+    "trechoConfirmado": "W587@cidade-industrial-de-curitiba"
+  },
+  "Rua Roberto Flávio Taddei@Campo Pequeno": {
+    "trechoConfirmado": "manual-rua-roberto-flavio-taddei-atuba@atuba"
+  },
+  "Rodovia Gumercindo Boza@Jardim Cecília": {
+    "trechoConfirmado": "N748@butiatuvinha"
+  },
+  "Estrada da Ribeira@Fátima": { "trechoConfirmado": "C444@atuba" },
+  "Rua Segundo Sargento Adolfo Lopes Filho@Cajuru": ["S982E"],
+  "Rua José Valle@Vista Alegre": { "trechoConfirmado": "N522@sao-joao" },
+  "Avenida Quarto Centenário da Cidade do Rio de Janeiro@Tatuquara": ["S307"],
+  "(Futura) Ciclovia Visconde do Serro Frio/Baldur@Novo Mundo": ["W117"],
+  "Avenida Juscelino Kubitscheck de Oliveria@Cidade Industrial": ["C555"],
+  "Rua Coronel Aviador José Biancini Moraes@Tatuquara": ["W309E"],
+  "Rua Coronel Avd. José Biagini Moraes@Tatuquara": ["W309E"],
+  "Travessa Ernes Christiano Aichinger@Cidade Industrial": ["W867B"],
+  "Rua Joao Domingos Calvaca@Sítio Cercado": ["S450D"],
+  "Estrada do Ganchinho Lado Esquerdo@Sítio Cercado": ["S456"],
+  "Rua Ruth Mari Pasetti@Cajuru": ["S965R"],
+  "Rua Despachante Manoel Lourenço de Carvalho@Uberaba": ["S893N"],
+  "Rua Sabino Costa Cristo@Casa": { "trechoConfirmado": "S559Q@xaxim" },
+  "Rua Konrad Adenauer@Bairro Alto": { "trechoConfirmado": "E427@taruma" },
+  "Rua Senador Othon Mader@Cidade Industrial": {
+    "tracadoAproximado": [
+      [-49.340296, -25.4892596],
+      [-49.3407303, -25.4892369],
+      [-49.3417086, -25.4891846],
+      [-49.3421513, -25.4891687]
+    ]
+  },
+  "Rua Trajano Oliveira@Cidade Industrial": {
+    "tracadoAproximado": [
+      [-49.3404587, -25.4618628],
+      [-49.3400515, -25.4618922],
+      [-49.3398754, -25.4622589]
+    ]
+  },
+  "Rua Maria Terezinha Nunes Silva@Mercês": {
+    "tracadoAproximado": [
+      [-49.29339, -25.4219049],
+      [-49.2935855, -25.4218529],
+      [-49.2937021, -25.4218047],
+      [-49.2938309, -25.4217641],
+      [-49.2941865, -25.4217436]
+    ]
+  },
+  "Rua Felicita Ferro dalla Stella@Butiatuvinha": {
+    "tracadoAproximado": [
+      [-49.3569125, -25.3900097],
+      [-49.357116, -25.389938],
+      [-49.3579009, -25.3902015],
+      [-49.3580181, -25.3904757]
+    ]
+  },
+  "Terminal Hauer@Hauer": ["S026"],
+  "Rodoanel Contorno Sul": ["C111"],
+  "Marginal Roda Br Duzentos e Setenta e Sete@Cajuru": ["C777"],
+  "Rod Br Cento e Dezesseis@Bairro Alto": ["C888A"],
+  "Marginal da Rodovia dos Minérios@Abranches": ["C222"],
+  "Rua Rio Belém@Boqueirão": ["S635X"],
+  "Avenida Rep. Argentina": ["C300"],
+  "Av. Cel Francisco Heraclito@Guabirotuba": ["S822"],
+  "Av. Cel. Francisco H. dos Santos@Uberaba": ["S822"],
+  "Rua Paulina Snatiago Souza@Tatuquara": ["W203P"],
+  "Rua Engenheiro Químico Dirceu Correia@Santa Cândida": ["N188J"],
+  "Rua Libero Sant Ana Nunes@Xaxim": ["S546"],
+  "Rua Investigador Maurício Brandão@Pinheirinho": ["W179B"],
+  "Rua Professora Regina Celia Marinoni@Prado Velho": ["S034A"],
+  "Trav. Moreira Garcês - 205 - Barreirinha@Centro": ["C019L"],
+  "Rua Professor Agostinho B. Veiga@Sítio Cercado": ["S453B"],
+  "Rua Engenheiro Agrônomo Lauro Klas@Pilarzinho": ["N417D"],
+  "Rua Adari Femando Visinoni@Cidade Industrial": ["N969"],
+  "Rua Coroinha Adilio Daronch@Tatuquara": ["W320U"],
+  "Rua Alda B. Bertholdi@Campo de Santana": ["W350"],
+  "Rodovia do Café": ["C666"],
+  "Avenida Juscelino Kubitschek de Oliveira (Marginal Oeste)": ["C555E"],
+  "Avenida Juscelino Kubitschek de Oliveira (Marginal Leste)": ["C555W"]
+}

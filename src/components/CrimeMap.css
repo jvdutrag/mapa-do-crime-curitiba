@@ -1,0 +1,75 @@
+.crime-map,
+.crime-map__canvas {
+  position: absolute;
+  inset: 0;
+}
+.crime-map__canvas {
+  background: var(--bg);
+}
+
+/* ---------- Controles customizados ---------- */
+.map-controls {
+  position: absolute;
+  z-index: 2;
+  top: var(--gutter);
+  right: calc(var(--gutter) + env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.control-group {
+  display: flex;
+  flex-direction: column;
+  padding: 3px;
+  gap: 2px;
+  background: var(--surface);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-sm) + 3px);
+  box-shadow: var(--shadow-control);
+}
+
+/* ---------- Ajustes do MapLibre ---------- */
+.maplibregl-ctrl-bottom-right,
+.maplibregl-ctrl-bottom-left {
+  margin-bottom: env(safe-area-inset-bottom);
+}
+.maplibregl-ctrl.maplibregl-ctrl-attrib {
+  margin: 0 var(--gutter) var(--gutter) 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-2xs);
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.maplibregl-ctrl-attrib a { color: var(--text-muted); }
+.maplibregl-ctrl-attrib.maplibregl-compact { min-height: 24px; padding: 2px 28px 2px 8px; }
+.maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) { padding: 0; }
+.maplibregl-ctrl-attrib-button {
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+}
+[data-theme='dark'] .maplibregl-ctrl-attrib-button { filter: invert(1); }
+.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button { top: 0; right: 0; }
+.maplibregl-canvas:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+/* ---------- Dica ao passar o ponteiro ---------- */
+.map-tip { pointer-events: none; }
+.map-tip .maplibregl-popup-content {
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-control);
+}
+.map-tip .maplibregl-popup-tip { display: none; }
