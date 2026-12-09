@@ -1,4 +1,4 @@
-import { DetailSizeButton } from './DetailSizeButton'
+import { DetailSizeButton } from "./DetailSizeButton";
 import { useMemo, useState, type CSSProperties } from "react";
 import { CATEGORY_BY_ID, CATEGORY_IDS } from "../config/crimeCategories";
 import {
@@ -108,9 +108,11 @@ export function BairroDetails({
           {formatDecimal(bairro.streetKm)} km de ruas
           {share !== null && (
             <>
-              {' · '}
-              {share > 0 && share < 0.0001 ? '< 0,01' : formatDecimal(share * 100, 2)}% das
-              ocorrências da cidade
+              {" · "}
+              {share > 0 && share < 0.0001
+                ? "< 0,01"
+                : formatDecimal(share * 100, 2)}
+              % das ocorrências da cidade
             </>
           )}
         </p>
@@ -154,7 +156,7 @@ export function BairroDetails({
           </ul>
         )}
 
-        <h3 className="section-title seg-list-title">Ocorrências</h3>
+        <h3 className="section-title seg-list-title">Ocorrências recentes</h3>
         {status === "loading" && (
           <p className="seg-note" role="status">
             <span className="spinner" aria-hidden="true" /> Carregando…
