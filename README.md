@@ -7,6 +7,8 @@ Mapa das ocorrências criminais de Curitiba, com duas fontes:
 - **Guarda Municipal de Curitiba**: conjunto [SiGesGuarda](https://dadosabertos.curitiba.pr.gov.br/conjuntodado/detalhe/?chave=b16ead9d-835e-41e8-a4d7-dcc4f2b4b627), nos dados abertos da Prefeitura Municipal de Curitiba (CSV publicado em 01/12/2026). Cada registro fica no trecho da rua que passa pelo bairro informado no chamado. A base não traz coordenada nem número do imóvel.
 - **Polícia Militar e Polícia Civil**: [estatísticas da CAPE/SESP-PR](https://www.seguranca.pr.gov.br/CAPE/Estatisticas), o painel público do Centro de Análise, Planejamento e Estatística da Secretaria da Segurança Pública do Paraná. Duas tabelas: as naturezas de cada BOU (Boletim de Ocorrência Unificado), de 2020 a outubro de 2026, e as Mortes Violentas Intencionais, uma ficha por vítima. Não há rua: cada ficha fica só no bairro.
 
+O traçado das ruas (eixos de logradouro) e a divisa dos bairros vêm da [base geográfica do IPPUC](https://ippuc.org.br/geodownloads/geo.htm), o Instituto de Pesquisa e Planejamento Urbano de Curitiba.
+
 As ruas mostram só a Guarda Municipal. A cor e o total de cada bairro somam as duas fontes.
 
 O mapa fica só com crimes ou contravenções. Atendimentos que não são crime saem, como trânsito, alarmes, apoio e defesa civil.
