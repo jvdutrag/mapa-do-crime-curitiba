@@ -107,7 +107,11 @@ export function BairroDetails({
         <p className="segment-details__address">
           {formatDecimal(bairro.streetKm)} km de ruas
           {share !== null && (
-            <> · {formatDecimal(share * 100)}% das ocorrências da cidade</>
+            <>
+              {' · '}
+              {share > 0 && share < 0.0001 ? '< 0,01' : formatDecimal(share * 100, 2)}% das
+              ocorrências da cidade
+            </>
           )}
         </p>
 
