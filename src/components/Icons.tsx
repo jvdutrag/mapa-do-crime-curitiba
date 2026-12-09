@@ -27,3 +27,9 @@ export const CheckAllIcon = (p: P) => <svg {...base(p)}><path d="m4 12 4 4 8-9" 
 export const FocusIcon = (p: P) => (
   <svg {...base(p)}><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" /></svg>
 )
+export const ExpandIcon = (p: P) => (
+  <svg {...base(p)}><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5" /></svg>
+)
+export const CollapseIcon = (p: P) => (
+  <svg {...base(p)}><path d="M19 10h-5V5M5 14h5v5M14 10l6-6M10 14l-6 6" /></svg>
+)
