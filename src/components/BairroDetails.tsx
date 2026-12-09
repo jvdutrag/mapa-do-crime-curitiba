@@ -1,3 +1,4 @@
+import { DetailSizeButton } from './DetailSizeButton'
 import { useMemo, useState, type CSSProperties } from "react";
 import { CATEGORY_BY_ID, CATEGORY_IDS } from "../config/crimeCategories";
 import {
@@ -88,6 +89,7 @@ export function BairroDetails({
     >
       <header className="segment-details__head">
         <p className="eyebrow">Bairro</p>
+        <DetailSizeButton />
         <button
           type="button"
           className="icon-btn icon-btn--ghost"

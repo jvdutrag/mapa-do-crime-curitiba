@@ -89,7 +89,7 @@
   --shadow-control: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px -6px rgb(0 0 0 / 0.6);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 720px), (max-height: 540px) and (max-width: 960px) {
   :root {
     --gutter: 10px;
     --control: 40px; /* alvo de toque maior */

@@ -1,3 +1,4 @@
+import { DetailSizeButton } from './DetailSizeButton'
 import { useMemo, useState, type CSSProperties } from 'react'
 import { CATEGORY_BY_ID, CATEGORY_IDS } from '../config/crimeCategories'
 import { segmentBairroId } from '../data/loadCrimes'
@@ -76,6 +77,7 @@ export function SegmentDetails({ selection, summary, filter, periodLabel, onClos
     >
       <header className="segment-details__head">
         <p className="eyebrow">Trecho de rua</p>
+        <DetailSizeButton />
         <button type="button" className="icon-btn icon-btn--ghost" onClick={onClose} aria-label="Fechar detalhes">
           <CloseIcon />
         </button>

@@ -166,9 +166,35 @@
 }
 .more-btn:hover { background: var(--surface-hover); color: var(--text); }
 
-@media (max-width: 720px) {
+@media (max-width: 720px), (max-height: 540px) and (max-width: 960px) {
   .segment-details {
     inline-size: 100%;
     animation-name: sheet-in;
   }
+}
+
+.detail-size { display: none; }
+
+@media (max-width: 720px), (max-height: 540px) and (max-width: 960px) {
+  .detail-size {
+    display: block;
+    margin-inline-start: auto;
+    min-height: 44px;
+    padding-inline: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+  .detail-size:hover, .detail-size[aria-pressed='true'] { background: var(--surface-sunken); color: var(--text); }
+  .segment-details__head { flex: none; }
+  .segment-details__head .icon-btn { width: 44px; height: 44px; }
+  .segment-details__body:has(.occ-scroll) {
+    display: block;
+    overflow-y: auto;
+    padding-bottom: var(--space-5);
+  }
+  .occ-scroll { min-block-size: 0; overflow: visible; }
 }

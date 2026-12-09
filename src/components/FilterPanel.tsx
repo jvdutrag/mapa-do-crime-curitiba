@@ -44,12 +44,17 @@ export interface BairroOption {
   name: string
 }
 
+const MOBILE_LAYOUT = '(max-width: 720px), (max-height: 540px) and (max-width: 960px)'
+
 export function FilterPanel({
   counts, total, visibleTypes, years, year, bairros, bairroId, heatColors, loading, updatedAt,
   onToggleType, onSetAll, onYearChange, onBairroChange, onViewChange,
 }: Props) {
   // No mobile o painel começa recolhido para não cobrir o mapa.
-  const [open, setOpen] = useState(() => !window.matchMedia('(max-width: 720px)').matches)
+  const [open, setOpen] = useState(() => !window.matchMedia(MOBILE_LAYOUT).matches)
+  function recolherNoMobile() {
+    if (window.matchMedia(MOBILE_LAYOUT).matches) setOpen(false)
+  }
   const bodyId = useId()
   const visibleTotal = CRIME_CATEGORIES.reduce((s, t) => s + (visibleTypes.has(t.id) ? counts[t.id] : 0), 0)
   const max = Math.max(1, ...CRIME_CATEGORIES.map((t) => counts[t.id]))
@@ -89,7 +94,10 @@ export function FilterPanel({
       </header>
 
       <div id={bodyId} className="filter-panel__body" hidden={!open}>
-        <ViewSwitch view="mapa" onChange={onViewChange} />
+        <ViewSwitch view="mapa" onChange={(view) => {
+          if (view === 'ranking') recolherNoMobile()
+          onViewChange(view)
+        }} />
 
         <div className="stat" aria-live="polite">
           <span className="stat__value tabular">{loading ? '—' : formatNumber(visibleTotal)}</span>
@@ -112,7 +120,10 @@ export function FilterPanel({
             id={`${bodyId}-bairro`}
             value={bairroId ?? ''}
             disabled={loading}
-            onChange={(e) => onBairroChange(e.target.value || null)}
+            onChange={(e) => {
+              onBairroChange(e.target.value || null)
+              recolherNoMobile()
+            }}
           >
             <option value="">Todos os bairros</option>
             {bairros.map((b) => (

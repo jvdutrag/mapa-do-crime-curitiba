@@ -347,14 +347,33 @@ button {
 }
 
 /* ---------- Mobile ---------- */
-@media (max-width: 720px) {
-  .overlay--left { right: calc(var(--gutter) + 52px); }
+@media (max-width: 720px), (max-height: 540px) and (max-width: 960px) {
+  .overlay--left { right: calc(var(--gutter) + 52px + env(safe-area-inset-right)); }
+  .overlay--left:has([data-open="true"]) { z-index: 4; }
   .overlay--left > * { flex: 1; }
   .overlay--right {
     top: auto;
-    left: var(--gutter);
-    right: var(--gutter);
     bottom: calc(var(--gutter) + env(safe-area-inset-bottom));
     max-height: 60%;
+    z-index: 3;
+    left: calc(var(--gutter) + env(safe-area-inset-left));
+    right: calc(var(--gutter) + env(safe-area-inset-right));
+  }
+  .overlay--right:has(.detail-size[aria-pressed="true"]) {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    max-height: none;
+    z-index: 5;
+  }
+  .overlay--right:has(.detail-size[aria-pressed="true"]) .segment-details {
+    border: 0;
+    border-radius: 0;
+    background: var(--surface-solid);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .map-view:has(.detail-size[aria-pressed="true"]) > :is(.crime-map, .overlay--left, .focus-chip) {
+    visibility: hidden;
   }
 }
