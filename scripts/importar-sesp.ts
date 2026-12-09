@@ -47,8 +47,17 @@
  * A base acumulada precisa existir (rode `npm run importar-gmc` antes). Ficha
  * com o mesmo id não entra duas vezes: a que veio nesta extração substitui a
  * gravada, para um apelido de bairro novo valer ao rodar de novo com
- * --arquivo. A SESP não tem casamento manual a preservar. Ficha da SESP que
- * não veio fica como está. As fichas da Guarda não mudam.
+ * --arquivo. A SESP não tem casamento manual a preservar. As fichas da Guarda
+ * não mudam.
+ *
+ * Cada ano extraído vale como está no painel: ficha da SESP gravada com data
+ * nesse ano e ausente da extração sai da base. A estatística da SESP é
+ * "conjuntural" (Nota Técnica CAPE 001/2008): um BOU pode ser reclassificado
+ * (tentativa de homicídio que vira homicídio, "desqualificando a primeira
+ * natureza") e o id da ficha inclui a natureza, então a versão antiga
+ * contaria junto com a nova. Anos fora da extração ficam como estão. Um ano
+ * que veio vazio, mas tem fichas na base, interrompe a importação (consulta
+ * provavelmente falhou).
  * A extração bruta fica em data/sesp/ (fora do git), com a data da consulta.
  */
 import { createHash } from 'node:crypto'
@@ -427,23 +436,38 @@ for (const [chave, lista] of vitimas) {
 // ---------------------------------------------------------------------------
 // Soma à base
 
-// Ficha da SESP já gravada e presente nesta extração: substituída pela nova
-// (mesmo id, mesma posição). As demais ficam como estão.
+// Cada ano extraído substitui o que a base tem da SESP nesse ano (ver o
+// cabeçalho: um BOU reclassificado muda o id da ficha). Ficha presente nesta
+// extração: regravada no mesmo lugar. Ausente, com data num ano extraído:
+// removida. Anos não extraídos e a Guarda ficam como estão.
+const anosExtraidos = new Set(extracao.anos)
+const anoDe = (r: { occurredAt: string }) => Number(r.occurredAt.slice(0, 4))
+const anosComFichas = new Set([...fichas.values()].map((f) => anoDe(f.o)))
+const anosVazios = [...anosExtraidos].filter((a) => !anosComFichas.has(a) && base.registros.some((r) => ehSesp(r) && anoDe(r) === a))
+if (anosVazios.length) {
+  console.error(`A extração não trouxe nenhuma ficha de ${anosVazios.join(', ')}, mas a base tem fichas da SESP nesse período. A consulta provavelmente falhou; nada foi gravado.`)
+  process.exit(1)
+}
 let jaConhecidas = 0
 let atualizadas = 0
+const removidasPorAno = new Map<number, number>()
 const naBase = new Set<string>()
-const registros = base.registros.map((r) => {
-  const nova = ehSesp(r) ? fichas.get(r.id) : undefined
-  if (!nova) return r
+const registros = base.registros.flatMap((r) => {
+  if (!ehSesp(r)) return [r]
+  const nova = fichas.get(r.id)
+  if (!nova) {
+    if (!anosExtraidos.has(anoDe(r))) return [r]
+    removidasPorAno.set(anoDe(r), (removidasPorAno.get(anoDe(r)) ?? 0) + 1)
+    return []
+  }
   naBase.add(r.id)
   jaConhecidas++
   if (JSON.stringify(nova.o) !== JSON.stringify(r)) atualizadas++
-  return nova.o
+  return [nova.o]
 })
 const novas = [...fichas.values()].filter((f) => !naBase.has(f.o.id)).map((f) => f.o)
-const anosExtraidos = new Set(extracao.anos)
-const ausentes = base.registros.filter((r) => ehSesp(r) && anosExtraidos.has(Number(r.occurredAt.slice(0, 4))) && !fichas.has(r.id)).length
-if (ausentes > 0) console.warn(`${ausentes} fichas da SESP na base, nos anos extraídos, não vieram nesta extração e foram mantidas.`)
+const removidas = [...removidasPorAno.values()].reduce((a, b) => a + b, 0)
+if (removidas > 0) console.warn(`${removidas} fichas da SESP na base, nos anos extraídos, não vieram nesta extração e foram removidas.`)
 
 const ocorrencias = [...registros, ...novas]
 const importadoEm = new Date().toISOString()
@@ -461,6 +485,7 @@ const atualizacao: AtualizacaoSesp = {
   jaConhecidas,
   novas: novas.length,
   atualizadas,
+  removidas,
   semBairroIppuc,
   foraDeCuritiba: fichasForaDeCuritiba,
 }
@@ -506,7 +531,12 @@ const relatorio = {
   jaConhecidas,
   atualizadas,
   novas: novas.length,
-  ausentesNaExtracao: ausentes,
+  removidas: {
+    fichas: removidas,
+    observacao:
+      'Fichas da SESP gravadas com data num ano extraído e ausentes desta extração: saíram da base. O painel é conjuntural; um BOU reclassificado muda o id da ficha (Nota Técnica CAPE 001/2008).',
+    porAno: Object.fromEntries([...removidasPorAno].sort((a, b) => a[0] - b[0])),
+  },
   foraDeCuritiba: {
     fichas: fichasForaDeCuritiba,
     observacao:
@@ -547,7 +577,7 @@ writeFileSync(values.relatorio, JSON.stringify(relatorio, null, 2) + '\n')
 const mb = (Object.values(app.bytes).reduce((a, b) => a + b, 0) / 1e6).toFixed(1)
 console.log(`
 Esta extração: ${linhasLidas} linhas → ${fichas.size} fichas (${fichasPorTabela.naturezas} de naturezas, ${fichasPorTabela.mvi} vítimas de MVI) de ${bous.size} BOUs, anos ${extracao.anos.join(', ')}
-Base:          ${jaConhecidas} já conhecidas (${atualizadas} regravadas com mudança), ${novas.length} novas, ${ausentes} ausentes e mantidas; total ${ocorrencias.length} fichas
+Base:          ${jaConhecidas} já conhecidas (${atualizadas} regravadas com mudança), ${novas.length} novas, ${removidas} removidas (ausentes nos anos extraídos); total ${ocorrencias.length} fichas
 Bairro de outro município: ${fichasForaDeCuritiba} fichas (fora do app)  ·  sem bairro IPPUC: ${semBairroIppuc} (só no total da cidade)
 Naturezas fora do mapa: ${fichasForaDoMapa} fichas em ${foraDoMapa.length} naturezas
 Descartadas: ${JSON.stringify(descartes)}

@@ -73,6 +73,8 @@ export interface AtualizacaoSesp {
   novas: number
   /** Já na base e regravadas com outro conteúdo (apelido novo, bairro de outro município...). */
   atualizadas?: number
+  /** Gravadas com data num ano extraído e ausentes da extração: saíram da base. */
+  removidas?: number
   semBairroIppuc: number
   /** Bairro de outro município: na base, fora do app. */
   foraDeCuritiba?: number
