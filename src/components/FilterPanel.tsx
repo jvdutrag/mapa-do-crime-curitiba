@@ -149,21 +149,23 @@ export function FilterPanel({
                 {g.items.map((c) => {
                   const active = visibleTypes.has(c.id)
                   const count = counts[c.id]
+                  const description = `${c.note ? `${c.note}. ` : ''}Na Guarda Municipal, inclui: ${naturezasGmc(c.id)}`
                   return (
                     <li key={c.id}>
                       <button
                         type="button"
-                        className="type-row"
+                        className={c.note ? 'type-row type-row--note' : 'type-row'}
                         role="checkbox"
                         aria-checked={active}
-                        aria-description={`Na Guarda Municipal, inclui: ${naturezasGmc(c.id)}`}
-                        title={`Na Guarda Municipal, inclui: ${naturezasGmc(c.id)}`}
+                        aria-description={description}
+                        title={description}
                         onClick={() => onToggleType(c.id)}
                         style={{ '--type-color': c.color } as CSSProperties}
                       >
                         <span className="type-row__swatch" aria-hidden="true" />
                         <span className="type-row__label">{c.label}</span>
                         <span className="type-row__count tabular">{loading ? '' : formatNumber(count)}</span>
+                        {c.note && <span className="type-row__note" aria-hidden="true">{c.note}</span>}
                         <span className="type-row__bar" aria-hidden="true">
                           <span style={{ inlineSize: `${(count / max) * 100}%` }} />
                         </span>

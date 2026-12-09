@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { CATEGORY_BY_ID, CATEGORY_IDS, CRIME_CATEGORIES } from '../config/crimeCategories'
+import { CATEGORY_BY_ID, CATEGORY_IDS, CRIME_CATEGORIES, DEFAULT_CATEGORY_IDS } from '../config/crimeCategories'
 import { RATE_SMOOTHING_KM, type Theme } from '../config/map'
 import { loadSegmentNames, segmentBairroId } from '../data/loadCrimes'
 import { countsByCategory, sumCounts, type CountFilter } from '../lib/intensity'
@@ -64,8 +64,9 @@ export function BairroRanking({
 
   // O seletor mostra um tipo só ou "todos"; outras combinações vêm do painel do mapa.
   const allTypes = visibleTypes.size === CATEGORY_IDS.length
+  const defaultTypes = visibleTypes.size === DEFAULT_CATEGORY_IDS.length && DEFAULT_CATEGORY_IDS.every((id) => visibleTypes.has(id))
   const singleType = visibleTypes.size === 1 ? [...visibleTypes][0] : null
-  const typeValue = allTypes ? '' : singleType ?? (visibleTypes.size === 0 ? NONE : MIXED)
+  const typeValue = allTypes ? '' : defaultTypes ? DEFAULT : singleType ?? (visibleTypes.size === 0 ? NONE : MIXED)
 
   useEffect(() => {
     if (!bairroId || names) return
@@ -414,9 +415,13 @@ function RankingFilters({ typeSelectId, typeValue, visibleCount, sort, onTypesCh
           <select
             id={typeSelectId}
             value={typeValue}
-            onChange={(e) => onTypesChange(new Set(e.target.value ? [e.target.value as CrimeCategoryId] : CATEGORY_IDS))}
+            onChange={(e) => {
+              const v = e.target.value
+              onTypesChange(new Set(v === DEFAULT ? DEFAULT_CATEGORY_IDS : v ? [v as CrimeCategoryId] : CATEGORY_IDS))
+            }}
           >
             <option value="">Todos os tipos</option>
+            {DEFAULT_LABEL && <option value={DEFAULT}>{DEFAULT_LABEL}</option>}
             {typeValue === MIXED && <option value={MIXED} disabled>{visibleCount} tipos (escolhidos no mapa)</option>}
             {typeValue === NONE && <option value={NONE} disabled>Nenhum tipo selecionado</option>}
             {CRIME_CATEGORIES.map((c) => (
@@ -458,4 +463,8 @@ const SORTS: { id: Sort; label: string }[] = [
 ]
 const NO_YEARS: number[] = []
 const MIXED = '__varios'
+/** A seleção inicial: todos menos as categorias `offByDefault`. */
+const DEFAULT = '__padrao'
+const OFF_BY_DEFAULT = CRIME_CATEGORIES.filter((c) => c.offByDefault).map((c) => c.label)
+const DEFAULT_LABEL = OFF_BY_DEFAULT.length ? `Todos, exceto ${OFF_BY_DEFAULT.join(' e ').toLowerCase()}` : ''
 const NONE = '__nenhum'

@@ -20,6 +20,11 @@ export const CRIME_CATEGORIES: readonly CrimeCategoryConfig[] = [
   },
   {
     id: 'golpes', group: 'patrimonio', label: 'Estelionato e extorsão', color: '#B08968',
+    // Quase tudo é estelionato da SESP, a natureza mais registrada da cidade.
+    // Em golpe à distância, o bairro do BOU tende a ser onde a vítima estava,
+    // não onde o golpe aconteceu. Desligado para não dominar a cor do mapa.
+    offByDefault: true,
+    note: 'Local: pode ser a residência da vítima',
   },
   {
     id: 'dano', group: 'patrimonio', label: 'Dano e invasão', color: '#F07A2E',
@@ -74,6 +79,9 @@ export const CATEGORY_GROUPS: { id: CrimeCategoryGroup; label: string }[] = [
 ]
 
 export const CATEGORY_IDS: CrimeCategoryId[] = CRIME_CATEGORIES.map((c) => c.id)
+
+/** Categorias ligadas ao abrir o app (todas menos as `offByDefault`). */
+export const DEFAULT_CATEGORY_IDS: CrimeCategoryId[] = CRIME_CATEGORIES.filter((c) => !c.offByDefault).map((c) => c.id)
 
 export const CATEGORY_BY_ID: Record<CrimeCategoryId, CrimeCategoryConfig> = Object.fromEntries(
   CRIME_CATEGORIES.map((c) => [c.id, c]),

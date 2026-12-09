@@ -38,6 +38,10 @@ export interface CrimeCategoryConfig {
   label: string
   /** Cor da categoria na legenda e nos detalhes (hex). */
   color: string
+  /** Começa desligada no filtro; "Todos" ainda a liga. */
+  offByDefault?: boolean
+  /** Ressalva curta, mostrada sob o rótulo no filtro. */
+  note?: string
 }
 
 /**

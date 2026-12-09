@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react
 import { CrimeMap, type BairroFocus, type SegmentSelection } from './components/CrimeMap'
 import { FilterPanel, type BairroOption } from './components/FilterPanel'
 import type { View } from './components/ViewSwitch'
-import { CATEGORY_IDS } from './config/crimeCategories'
+import { CATEGORY_IDS, DEFAULT_CATEGORY_IDS } from './config/crimeCategories'
 import { HEAT_COLORS } from './config/map'
 import { loadBairroShape, loadSummary, segmentBairroId } from './data/loadCrimes'
 import { useTheme } from './hooks/useTheme'
@@ -34,7 +34,7 @@ export default function App() {
 
   const [summary, setSummary] = useState<DataSummary | null>(null)
   const [status, setStatus] = useState<Status>('loading')
-  const [visibleTypes, setVisibleTypes] = useState<ReadonlySet<CrimeCategoryId>>(() => new Set(CATEGORY_IDS))
+  const [visibleTypes, setVisibleTypes] = useState<ReadonlySet<CrimeCategoryId>>(() => new Set(DEFAULT_CATEGORY_IDS))
   const [year, setYear] = useState<number | null>(null)
   const [selection, setSelection] = useState<SegmentSelection | null>(null)
   const [focusedBairro, setFocusedBairro] = useState<string | null>(null)
