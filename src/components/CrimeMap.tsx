@@ -92,6 +92,17 @@ export function CrimeMap({ theme, intensity, bairros, selectedIds, focus, onSele
     map.keyboard.disableRotation()
     mapRef.current = map
 
+    // O MapLibre abre os créditos compactos quando o primeiro estilo chega. Eles
+    // começam fechados e só abrem no clique. O listener roda depois do controle,
+    // que se registrou no construtor; trocar de tema não reabre (já é compacto).
+    const fecharCreditos = () => {
+      const creditos = map.getContainer().querySelector('.maplibregl-ctrl-attrib.maplibregl-compact-show')
+      if (!creditos) return
+      creditos.classList.remove('maplibregl-compact-show')
+      map.off('styledata', fecharCreditos)
+    }
+    map.on('styledata', fecharCreditos)
+
     map.on('style.load', () => addCrimeLayers(map, stateRef.current))
 
     const bairroName = (id: string) => bairrosRef.current?.get(id)?.name ?? id
