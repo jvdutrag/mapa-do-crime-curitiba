@@ -1,51 +1,169 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Mapa interativo de ocorrências criminais em Curitiba/PR." />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f4f3ef" />
-    <title>Mapa do Crime · Curitiba</title>
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        />
+        <title>
+            Mapa do Crime · Curitiba: ocorrências criminais por rua e bairro
+        </title>
+        <meta
+            name="description"
+            content="Mapa interativo das ocorrências criminais de Curitiba/PR, rua a rua e por bairro: roubos, furtos, agressões, homicídios e mais, com dados abertos da Guarda Municipal e da SESP-PR (CAPE). Filtre por tipo de crime e por ano."
+        />
+        <link rel="canonical" href="https://mapadocrimecuritiba.com/" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#f4f3ef" />
 
-    <!-- Aplica o tema antes do primeiro paint para evitar flash (FOUC). -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('mdc:theme');
-          var theme =
-            saved === 'light' || saved === 'dark'
-              ? saved
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          document.documentElement.dataset.theme = theme;
-          document.querySelector('meta[name="theme-color"]').content =
-            theme === 'dark' ? '#0e0f12' : '#f4f3ef';
-        } catch (e) {}
-      })();
-    </script>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Fontes sem bloquear o primeiro paint: o texto aparece na fonte do sistema e troca quando a fonte chega (display=swap). -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap"
-      />
-    </noscript>
-    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+        <!-- Compartilhamento (Open Graph / X). -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Mapa do Crime · Curitiba" />
+        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:url" content="https://mapadocrimecuritiba.com/" />
+        <meta property="og:title" content="Mapa do Crime · Curitiba" />
+        <meta
+            property="og:description"
+            content="Ocorrências criminais de Curitiba rua a rua e por bairro, com dados da Guarda Municipal e da SESP-PR. Filtre por tipo de crime e por ano."
+        />
+        <meta
+            property="og:image"
+            content="https://mapadocrimecuritiba.com/og-image.png"
+        />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="Mapa de Curitiba com as ruas coloridas do amarelo ao rosa conforme a quantidade de ocorrências criminais, ao lado do título Mapa do Crime."
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Mapa do Crime · Curitiba" />
+        <meta
+            name="twitter:description"
+            content="Ocorrências criminais de Curitiba rua a rua e por bairro, com dados da Guarda Municipal e da SESP-PR."
+        />
+        <meta
+            name="twitter:image"
+            content="https://mapadocrimecuritiba.com/og-image.png"
+        />
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                "name": "Mapa do Crime · Curitiba",
+                "url": "https://mapadocrimecuritiba.com/",
+                "image": "https://mapadocrimecuritiba.com/og-image.png",
+                "description": "Mapa interativo das ocorrências criminais de Curitiba/PR, rua a rua e por bairro, com dados abertos da Guarda Municipal de Curitiba e da CAPE/SESP-PR.",
+                "inLanguage": "pt-BR",
+                "applicationCategory": "ReferenceApplication",
+                "operatingSystem": "Web",
+                "isAccessibleForFree": true,
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "BRL"
+                },
+                "spatialCoverage": {
+                    "@type": "City",
+                    "name": "Curitiba",
+                    "containedInPlace": { "@type": "State", "name": "Paraná" }
+                },
+                "isBasedOn": [
+                    "https://dadosabertos.curitiba.pr.gov.br/conjuntodado/detalhe/?chave=b16ead9d-835e-41e8-a4d7-dcc4f2b4b627",
+                    "https://www.seguranca.pr.gov.br/CAPE/Estatisticas",
+                    "https://ippuc.org.br/geodownloads/geo.htm"
+                ]
+            }
+        </script>
+
+        <!-- Aplica o tema antes do primeiro paint para evitar flash (FOUC). -->
+        <script>
+            (function () {
+                try {
+                    var saved = localStorage.getItem("mdc:theme");
+                    var theme =
+                        saved === "light" || saved === "dark"
+                            ? saved
+                            : window.matchMedia("(prefers-color-scheme: dark)")
+                                    .matches
+                              ? "dark"
+                              : "light";
+                    document.documentElement.dataset.theme = theme;
+                    document.querySelector('meta[name="theme-color"]').content =
+                        theme === "dark" ? "#0e0f12" : "#f4f3ef";
+                } catch (e) {}
+            })();
+        </script>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <!-- Fontes sem bloquear o primeiro paint: o texto aparece na fonte do sistema e troca quando a fonte chega (display=swap). -->
+        <link
+            rel="preload"
+            as="style"
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap"
+            onload="
+                this.onload = null;
+                this.rel = 'stylesheet';
+            "
+        />
+        <noscript>
+            <link
+                rel="stylesheet"
+                href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap"
+            />
+        </noscript>
+        <link
+            rel="preconnect"
+            href="https://tiles.openfreemap.org"
+            crossorigin
+        />
+    </head>
+    <body>
+        <div id="root"></div>
+        <noscript>
+            <main
+                style="
+                    max-width: 40rem;
+                    margin: 3rem auto;
+                    padding: 0 1.5rem;
+                    font-family: system-ui, sans-serif;
+                    line-height: 1.5;
+                "
+            >
+                <h1>Mapa do Crime · Curitiba</h1>
+                <p>
+                    Mapa interativo das ocorrências criminais de Curitiba/PR.
+                    Cada trecho de rua é pintado conforme a quantidade de
+                    ocorrências por km, e cada bairro resume as suas ruas. Dá
+                    para filtrar por tipo de crime (roubo, furto, agressão,
+                    homicídio, violência doméstica, drogas e outros) e por ano.
+                </p>
+                <p>
+                    Fontes:
+                    <a
+                        href="https://dadosabertos.curitiba.pr.gov.br/conjuntodado/detalhe/?chave=b16ead9d-835e-41e8-a4d7-dcc4f2b4b627"
+                        >SiGesGuarda, Guarda Municipal de Curitiba</a
+                    >,
+                    <a href="https://www.seguranca.pr.gov.br/CAPE/Estatisticas"
+                        >estatísticas da CAPE/SESP-PR</a
+                    >
+                    e
+                    <a href="https://ippuc.org.br/geodownloads/geo.htm"
+                        >base geográfica do IPPUC</a
+                    >.
+                </p>
+                <p>O mapa precisa de JavaScript ativado.</p>
+            </main>
+        </noscript>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
 </html>
