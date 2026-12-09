@@ -63,3 +63,14 @@ export function categorize(
   const lookup = POR_FONTE[fonte]
   return (subtype ? lookup.get(lookupKey(rawType, subtype)) : undefined) ?? lookup.get(lookupKey(rawType)) ?? null
 }
+
+/**
+ * Se a categoria vem de uma regra "Natureza › Subcategoria" (em qualquer
+ * fonte). Nesse caso a natureza é só o grupo da fonte e pode contradizer a
+ * categoria (ex.: "Crime ambiental › Perturbação de Sossego" é sossego).
+ */
+export function hasSubtypeRule(rawType: string, subtype: string | null | undefined): boolean {
+  if (!subtype) return false
+  const key = lookupKey(rawType, subtype)
+  return Object.values(POR_FONTE).some((lookup) => lookup.has(key))
+}

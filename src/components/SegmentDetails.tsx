@@ -3,6 +3,7 @@ import { useMemo, useState, type CSSProperties } from 'react'
 import { CATEGORY_BY_ID, CATEGORY_IDS } from '../config/crimeCategories'
 import { segmentBairroId } from '../data/loadCrimes'
 import { useBairroCrimes } from '../hooks/useBairroCrimes'
+import { hasSubtypeRule } from '../lib/classify'
 import { countsByCategory, type CountFilter } from '../lib/intensity'
 import { formatDate, formatDecimal, formatNumber, formatRawType } from '../lib/format'
 import type { Crime, DataSummary } from '../types/crime'
@@ -158,8 +159,16 @@ export function CrimeItem({ crime, showAddress = false }: { crime: Crime; showAd
       <span className="occ__dot" aria-hidden="true" title={type.label} />
       <div className="occ__body">
         <p className="occ__title">
-          {formatRawType(crime.rawType)}
-          {crime.rawSubtype && <span className="muted"> · {formatRawType(crime.rawSubtype)}</span>}
+          {crime.rawSubtype && hasSubtypeRule(crime.rawType, crime.rawSubtype) ? (
+            // A subcategoria define a categoria; a natureza da fonte confundiria
+            // (ex.: "Crime ambiental · Perturbação de Sossego").
+            formatRawType(crime.rawSubtype)
+          ) : (
+            <>
+              {formatRawType(crime.rawType)}
+              {crime.rawSubtype && <span className="muted"> · {formatRawType(crime.rawSubtype)}</span>}
+            </>
+          )}
         </p>
         <p className="occ__meta">
           <time dateTime={crime.occurredAt.slice(0, 10)}>{formatDate(crime.occurredAt)}</time>
