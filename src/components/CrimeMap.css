@@ -35,28 +35,65 @@
 .maplibregl-ctrl-bottom-left {
   margin-bottom: env(safe-area-inset-bottom);
 }
-.maplibregl-ctrl.maplibregl-ctrl-attrib {
-  margin: 0 var(--gutter) var(--gutter) 0;
+/* Créditos: mesma caixa dos controles (.control-group + .icon-btn). O botão fica
+   ancorado embaixo à direita, então não se move quando o texto abre e a caixa cresce. */
+.maplibregl-ctrl.maplibregl-ctrl-attrib,
+.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact {
+  position: relative;
+  box-sizing: border-box;
+  min-block-size: calc(var(--control) + 8px);
+  margin: 0 calc(var(--gutter) + env(safe-area-inset-right)) var(--gutter) 0;
+  padding: 3px 10px;
   font-family: var(--font-sans);
   font-size: var(--text-2xs);
+  line-height: 16px;
   background: var(--surface);
   color: var(--text-muted);
   border: 1px solid var(--border);
-  border-radius: var(--radius-full);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border-radius: calc(var(--radius-sm) + 3px);
+  box-shadow: var(--shadow-control);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact {
+  min-inline-size: calc(var(--control) + 8px);
+  padding: 3px calc(var(--control) + 3px) 3px 0;
+}
+.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show {
+  padding: 3px calc(var(--control) + 8px) 3px 10px;
+}
+.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner {
+  padding-block: calc((var(--control) - 16px) / 2);
 }
 .maplibregl-ctrl-attrib a { color: var(--text-muted); }
-.maplibregl-ctrl-attrib.maplibregl-compact { min-height: 24px; padding: 2px 28px 2px 8px; }
-.maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) { padding: 0; }
-.maplibregl-ctrl-attrib-button {
-  inline-size: 24px;
-  block-size: 24px;
-  border-radius: var(--radius-full);
+.maplibregl-ctrl-attrib a:hover { color: var(--text); }
+.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button,
+.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button {
+  inset: auto 3px 3px auto;
+  inline-size: var(--control);
+  block-size: var(--control);
+  border-radius: var(--radius-sm);
   background-color: transparent;
+  background-image: none;
+  color: var(--text);
+  transition: background-color var(--dur-fast);
 }
-[data-theme='dark'] .maplibregl-ctrl-attrib-button { filter: invert(1); }
-.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button { top: 0; right: 0; }
+/* Ícone no mesmo traço de Icons.tsx, pintado com a cor do texto (vale para os dois temas). */
+.maplibregl-ctrl-attrib-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 18px;
+  block-size: 18px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 11v5'/%3E%3Ccircle cx='12' cy='8' r='.6' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 11v5'/%3E%3Ccircle cx='12' cy='8' r='.6' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button:hover,
+.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button { background-color: var(--surface-hover); }
+.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button:focus { box-shadow: none; }
+.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .maplibregl-canvas:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 
 /* ---------- Dica ao passar o ponteiro ---------- */
